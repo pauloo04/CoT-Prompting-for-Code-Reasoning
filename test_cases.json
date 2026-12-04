@@ -1,0 +1,182 @@
+[
+  {
+    "id": "PY-01",
+    "category": "Python",
+    "question": "What will `build_pipeline([5, 10, 15])` result in?\n\n```python\ndef build_pipeline(steps, seed=[1, 2]):\n    funcs = []\n    for i in range(len(steps)):\n        seed.append(steps[i])\n        funcs.append(lambda x, s=seed[:]: x + s[i] - len(seed))\n    seed.pop()\n    return [f(10) for f in funcs]\n```",
+    "ground_truth": "[11, 11, 11]"
+  },
+  {
+    "id": "PY-02",
+    "category": "Python",
+    "question": "What does the following code print?\n\n```python\ng = (i * i for i in range(6))\nfirst = 4 in g\nrest = list(g)\nprint(first, rest, sum(rest))\n```",
+    "ground_truth": "True [9, 16, 25] 50"
+  },
+  {
+    "id": "PY-03",
+    "category": "Python",
+    "question": "What does the following code print?\n\n```python\nclass Bag:\n    items = []\n    count = 0\n\n    def add(self, x):\n        self.items.append(x)\n        self.count += 1\n        return self\n\na = Bag().add(1).add(2)\nb = Bag().add(3)\nprint(len(a.items), a.count, b.count, Bag.count)\n```",
+    "ground_truth": "3 2 1 0"
+  },
+  {
+    "id": "PY-04",
+    "category": "Python",
+    "question": "What does the following code print?\n\n```python\ndef f(n):\n    out = []\n    for i in range(n):\n        try:\n            if i == 1:\n                continue\n            if i == 3:\n                break\n            out.append(i)\n        finally:\n            out.append(-i)\n    else:\n        out.append(99)\n    return out\n\nprint(f(5), f(2))\n```",
+    "ground_truth": "[0, 0, -1, 2, -2, -3] [0, 0, -1, 99]"
+  },
+  {
+    "id": "PY-05",
+    "category": "Python",
+    "question": "What does the following code print?\n\n```python\nvals = [round(2.5), round(3.5), round(-0.5), round(2.675, 2), -7 // 2, -7 % 3, int(-3.9)]\nprint(vals)\n```",
+    "ground_truth": "[2, 4, 0, 2.67, -4, 2, -3]"
+  },
+  {
+    "id": "PY-06",
+    "category": "Python",
+    "question": "What does the following code print?\n\n```python\nit = iter([1, 2, 3, 4, 5, 6, 7])\npairs = list(zip(it, it))\nprint(pairs, next(it, None))\n```",
+    "ground_truth": "[(1, 2), (3, 4), (5, 6)] None"
+  },
+  {
+    "id": "PY-07",
+    "category": "Python",
+    "question": "What does the following code print?\n\n```python\ndata = [(\"b\", 2), (\"a\", 2), (\"c\", 1), (\"a\", 1)]\ndata.sort(key=lambda t: t[1], reverse=True)\nfirst = [k for k, _ in data]\ndata.sort(key=lambda t: t[0])\nprint(first, data[:2])\n```",
+    "ground_truth": "['b', 'a', 'c', 'a'] [('a', 2), ('a', 1)]"
+  },
+  {
+    "id": "PY-08",
+    "category": "Python",
+    "question": "What does the following code print?\n\n```python\nlog = []\n\ndef deco(name):\n    log.append(\"make \" + name)\n    def wrap(f):\n        log.append(\"wrap \" + name)\n        def inner(*args):\n            log.append(\"call \" + name)\n            return f(*args)\n        return inner\n    return wrap\n\n@deco(\"A\")\n@deco(\"B\")\ndef g(x):\n    log.append(\"g\")\n    return x * 2\n\ng(1)\nprint(log)\n```",
+    "ground_truth": "['make A', 'make B', 'wrap B', 'wrap A', 'call A', 'call B', 'g']"
+  },
+  {
+    "id": "PY-09",
+    "category": "Python",
+    "question": "What does the following code print?\n\n```python\ndef acc():\n    total = 0\n    while True:\n        x = yield total\n        if x is None:\n            break\n        total += x\n\ng = acc()\nr = [next(g), g.send(5), g.send(3)]\ntry:\n    g.send(None)\nexcept StopIteration:\n    r.append(\"stop\")\nprint(r)\n```",
+    "ground_truth": "[0, 5, 8, 'stop']"
+  },
+  {
+    "id": "PY-10",
+    "category": "Python",
+    "question": "What does the following code print?\n\n```python\ncalls = []\n\ndef v(n):\n    calls.append(n)\n    return n\n\nr = v(1) < v(3) > v(2) == v(2) < v(0)\nprint(r, calls)\n```",
+    "ground_truth": "False [1, 3, 2, 2, 0]"
+  },
+  {
+    "id": "JS-01",
+    "category": "JavaScript",
+    "question": "What will `await run()` resolve to?\n\n```javascript\nasync function run() {\n  const log = [];\n  async function worker() {\n    try {\n      log.push(\"A\");\n      await Promise.resolve();\n      log.push(\"B\");\n      return \"X\";\n    } finally {\n      log.push(\"C\");\n      return \"Y\";\n    }\n  }\n  Promise.resolve().then(() => log.push(\"D\"));\n  const res = await worker();\n  log.push(res);\n  return log.join(\"-\");\n}\n```",
+    "ground_truth": "A-D-B-C-Y"
+  },
+  {
+    "id": "JS-02",
+    "category": "JavaScript",
+    "question": "What does the following code print?\n\n```javascript\nconst fns = [];\nfor (let i = 0; i < 3; i++) {\n  fns.push(() => i);\n  i++;\n}\nconsole.log(fns.map(f => f()).join(\",\"), fns.length);\n```",
+    "ground_truth": "1,3 2"
+  },
+  {
+    "id": "JS-03",
+    "category": "JavaScript",
+    "question": "What does the following code print?\n\n```javascript\nconst log = [];\nsetTimeout(() => log.push(\"t1\"), 0);\nPromise.resolve()\n  .then(() => {\n    log.push(\"p1\");\n    setTimeout(() => log.push(\"t2\"), 0);\n  })\n  .then(() => log.push(\"p2\"));\nqueueMicrotask(() => log.push(\"m1\"));\nlog.push(\"s\");\nsetTimeout(() => console.log(log.join(\" \")), 0);\n```",
+    "ground_truth": "s p1 m1 p2 t1"
+  },
+  {
+    "id": "JS-04",
+    "category": "JavaScript",
+    "question": "What does the following code print?\n\n```javascript\nclass Counter {\n  constructor() { this.n = 0; }\n  inc() { this.n++; return this; }\n  safe = () => { this.n += 10; return this; };\n}\n\nconst c = new Counter();\nconst { inc, safe } = c;\nlet r;\ntry { inc(); r = \"ok\"; } catch (e) { r = e.constructor.name; }\nsafe();\nc.inc().inc();\nconsole.log(r, c.n);\n```",
+    "ground_truth": "TypeError 12"
+  },
+  {
+    "id": "JS-05",
+    "category": "JavaScript",
+    "question": "What does the following code print?\n\n```javascript\nconst o = { b: 1, 2: \"x\", a: 2, 1: \"y\", \"-1\": \"z\", 10: \"w\" };\no.c = 3;\ndelete o.b;\no.b = 4;\nconsole.log(Object.keys(o).join(\",\"));\n```",
+    "ground_truth": "1,2,10,a,-1,c,b"
+  },
+  {
+    "id": "JS-06",
+    "category": "JavaScript",
+    "question": "What does the following code print?\n\n```javascript\nconst arr = [10, 1, 5, 100, 25];\narr.sort();\nconst sparse = [1, , 3];\nconst mapped = sparse.map(x => x * 2);\nconsole.log(arr.join(\" \"), mapped.length, Object.keys(mapped).join(\"|\"), mapped.includes(undefined));\n```",
+    "ground_truth": "1 10 100 25 5 3 0|2 true"
+  },
+  {
+    "id": "JS-07",
+    "category": "JavaScript",
+    "question": "What does the following code print?\n\n```javascript\nfunction test() {\n  const out = [];\n  out.push(typeof a, typeof b, typeof c);\n  try { out.push(typeof d); } catch (e) { out.push(e.name); }\n  var a = 1;\n  function b() {}\n  var c = function () {};\n  let d = 2;\n  out.push(typeof a, typeof c);\n  return out.join(\" \");\n}\nconsole.log(test());\n```",
+    "ground_truth": "undefined function undefined ReferenceError number function"
+  },
+  {
+    "id": "JS-08",
+    "category": "JavaScript",
+    "question": "What does the following code print?\n\n```javascript\nconst a = [\"1\", \"7\", \"11\"].map(parseInt);\nconst b = [\"10\", \"10\", \"10\"].map(Number);\nconst c = [3, 2, 1].reduce((acc, x, i) => acc + x * i);\nconsole.log(a.join(\",\"), b.join(\",\"), c);\n```",
+    "ground_truth": "1,NaN,3 10,10,10 7"
+  },
+  {
+    "id": "JS-09",
+    "category": "JavaScript",
+    "question": "What does the following code print?\n\n```javascript\nconst log = [];\nconst p = new Promise((resolve, reject) => {\n  log.push(\"exec\");\n  resolve(1);\n  reject(new Error(\"x\"));\n  log.push(\"after\");\n});\np.then(v => { log.push(\"then \" + v); throw new Error(\"boom\"); })\n  .catch(e => { log.push(\"catch \" + e.message); return 2; })\n  .finally(() => { log.push(\"finally\"); return 3; })\n  .then(v => { log.push(\"final \" + v); console.log(log.join(\", \")); });\nlog.push(\"sync\");\n```",
+    "ground_truth": "exec, after, sync, then 1, catch boom, finally, final 2"
+  },
+  {
+    "id": "JS-10",
+    "category": "JavaScript",
+    "question": "What does the following code print?\n\n```javascript\nfunction run() {\n  \"use strict\";\n  const base = { list: [1], n: 1, get double() { return this.n * 2; } };\n  const frozen = Object.freeze(base);\n  const copy = { ...frozen, n: 5 };\n  frozen.list.push(2);\n  let err = \"none\";\n  try { frozen.n = 9; } catch (e) { err = e.name; }\n  console.log(frozen.n, copy.double, copy.list.length, err);\n}\nrun();\n```",
+    "ground_truth": "1 2 2 TypeError"
+  },
+  {
+    "id": "SQL-01",
+    "category": "SQL",
+    "question": "What single integer value does this query return?\n\nUsers(id, name): (1, 'Ada'), (2, 'Linus'), (3, 'Grace')\n\nBlocked(user_id, reason): (2, 'spam'), (NULL, 'system')\n\n```sql\nSELECT COUNT(*)\nFROM Users u\nWHERE u.id NOT IN (SELECT user_id FROM Blocked WHERE reason <> 'test');\n```",
+    "ground_truth": "0"
+  },
+  {
+    "id": "SQL-02",
+    "category": "SQL",
+    "question": "What single integer value does this query return?\n\nCustomers(id, name): (1, 'Ann'), (2, 'Bob'), (3, 'Cid')\n\nOrders(id, customer_id, status): (10, 1, 'paid'), (11, 1, 'open'), (12, 2, 'open')\n\n```sql\nSELECT COUNT(*)\nFROM Customers c\nLEFT JOIN Orders o ON o.customer_id = c.id AND o.status = 'paid'\nWHERE o.id IS NULL;\n```",
+    "ground_truth": "2"
+  },
+  {
+    "id": "SQL-03",
+    "category": "SQL",
+    "question": "What single integer value does this query return?\n\nScores(student, subject, score): ('ann', 'math', 95), ('ann', 'art', 60), ('ann', 'bio', 55), ('bob', 'math', 50), ('bob', 'art', 49), ('bob', 'bio', 80), ('cy', 'math', 70), ('cy', 'art', 72), ('dee', 'math', 89), ('dee', 'bio', 30)\n\n```sql\nSELECT COUNT(*)\nFROM (\n  SELECT student\n  FROM Scores\n  WHERE score >= 50\n  GROUP BY student\n  HAVING COUNT(*) >= 2 AND MAX(score) < 90\n) t;\n```",
+    "ground_truth": "2"
+  },
+  {
+    "id": "SQL-04",
+    "category": "SQL",
+    "question": "What single integer value does this query return?\n\nT(id, a, b): (1, 1, NULL), (2, NULL, NULL), (3, 2, 2), (4, 3, 1), (5, NULL, 5)\n\n```sql\nSELECT COUNT(*)\nFROM T\nWHERE NOT (a > b) OR a IS NULL;\n```",
+    "ground_truth": "3"
+  },
+  {
+    "id": "SQL-05",
+    "category": "SQL",
+    "question": "What single integer value does this query return?\n\nEmp(name, dept, salary): ('a', 'x', 100), ('b', 'x', 100), ('c', 'x', 90), ('d', 'y', 80), ('e', 'y', 80), ('f', 'y', 70)\n\n```sql\nSELECT SUM(rk) + SUM(drk)\nFROM (\n  SELECT RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rk,\n         DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS drk\n  FROM Emp\n) t;\n```",
+    "ground_truth": "18"
+  },
+  {
+    "id": "SQL-06",
+    "category": "SQL",
+    "question": "What single integer value does this query return?\n\nTx(day, amount): (1, 10), (2, 20), (2, 5), (3, 7)\n\n```sql\nSELECT SUM(running)\nFROM (\n  SELECT SUM(amount) OVER (ORDER BY day) AS running\n  FROM Tx\n) t;\n```",
+    "ground_truth": "122"
+  },
+  {
+    "id": "SQL-07",
+    "category": "SQL",
+    "question": "What single integer value does this query return?\n\nA(x): (1), (2), (2), (NULL)\n\nB(x): (2), (3), (NULL)\n\n```sql\nSELECT COUNT(*)\nFROM (\n  SELECT x FROM A\n  INTERSECT\n  SELECT x FROM B\n) t;\n```",
+    "ground_truth": "2"
+  },
+  {
+    "id": "SQL-08",
+    "category": "SQL",
+    "question": "What single integer value does this query return?\n\nProducts(id, cat, price): (1, 'a', 10), (2, 'a', 30), (3, 'b', 20), (4, 'b', 20), (5, 'c', 5)\n\n```sql\nSELECT COUNT(*)\nFROM Products p\nWHERE p.price > (\n  SELECT MAX(q.price)\n  FROM Products q\n  WHERE q.cat = p.cat AND q.id < p.id\n);\n```",
+    "ground_truth": "1"
+  },
+  {
+    "id": "SQL-09",
+    "category": "SQL",
+    "question": "What single integer value does this query return?\n\nT(v): (1), (NULL), (3)\n\n```sql\nSELECT SUM(CASE v WHEN NULL THEN 100 ELSE 1 END)\n     + SUM(CASE WHEN v IS NULL THEN 10 WHEN v > 2 THEN 1 ELSE 0 END)\nFROM T;\n```",
+    "ground_truth": "14"
+  },
+  {
+    "id": "SQL-10",
+    "category": "SQL",
+    "question": "What single integer value does this query return?\n\nItems(id, score): (1, 50), (2, 80), (3, 80), (4, 70), (5, 90), (6, 70)\n\n```sql\nSELECT SUM(id)\nFROM (\n  SELECT id\n  FROM Items\n  ORDER BY score DESC, id DESC\n  LIMIT 3 OFFSET 1\n) t;\n```",
+    "ground_truth": "11"
+  }
+]

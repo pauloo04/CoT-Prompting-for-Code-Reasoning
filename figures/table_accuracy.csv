@@ -1,0 +1,7 @@
+,strict,strict,strict,strict,strict,lenient,lenient,lenient,lenient,lenient
+prompt_variant,direct,few_shot,zero_shot_cot,few_shot_cot,structured_cot,direct,few_shot,zero_shot_cot,few_shot_cot,structured_cot
+model,,,,,,,,,,
+Claude Sonnet 5.5,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0
+Gemini 4 Hydrogen,100.0,100.0,96.7,100.0,96.7,100.0,100.0,100.0,100.0,96.7
+GPT-6 Luna,50.0,53.3,66.7,86.7,86.7,50.0,53.3,73.3,86.7,86.7
+Gemini 3.1 Flash-Lite,40.0,36.7,90.0,76.7,83.3,40.0,36.7,90.0,76.7,83.3

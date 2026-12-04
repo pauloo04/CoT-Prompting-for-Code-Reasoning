@@ -1,0 +1,17 @@
+model,method,direct_wrong_method_right,direct_right_method_wrong,p,p_holm
+Claude Sonnet 5.5,few_shot,0,0,1.0,1.0
+Claude Sonnet 5.5,zero_shot_cot,0,0,1.0,1.0
+Claude Sonnet 5.5,few_shot_cot,0,0,1.0,1.0
+Claude Sonnet 5.5,structured_cot,0,0,1.0,1.0
+Gemini 4 Hydrogen,few_shot,0,0,1.0,1.0
+Gemini 4 Hydrogen,zero_shot_cot,0,1,1.0,1.0
+Gemini 4 Hydrogen,few_shot_cot,0,0,1.0,1.0
+Gemini 4 Hydrogen,structured_cot,0,1,1.0,1.0
+GPT-6 Luna,few_shot,3,2,1.0,1.0
+GPT-6 Luna,zero_shot_cot,8,3,0.22656,1.0
+GPT-6 Luna,few_shot_cot,12,1,0.00342,0.04785
+GPT-6 Luna,structured_cot,12,1,0.00342,0.04785
+Gemini 3.1 Flash-Lite,few_shot,2,3,1.0,1.0
+Gemini 3.1 Flash-Lite,zero_shot_cot,16,1,0.00027,0.00439
+Gemini 3.1 Flash-Lite,few_shot_cot,15,4,0.01921,0.23053
+Gemini 3.1 Flash-Lite,structured_cot,15,2,0.00235,0.03525

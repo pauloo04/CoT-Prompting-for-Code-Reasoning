@@ -1,0 +1,8 @@
+[
+  {
+    "id": "SQL-01",
+    "category": "SQL",
+    "question": "What single integer value does this query return?\n\nUsers(id, name): (1, 'Ada'), (2, 'Linus'), (3, 'Grace')\n\nBlocked(user_id, reason): (2, 'spam'), (NULL, 'system')\n\n```sql\nSELECT COUNT(*)\nFROM Users u\nWHERE u.id NOT IN (SELECT user_id FROM Blocked WHERE reason <> 'test');\n```",
+    "ground_truth": "0"
+  }
+]
